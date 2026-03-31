@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "Path": {
+      "title": "Path",
+      "description": "A habit or skill growth path for a user.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the path."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Learning", "Health", "Career", "Relationships", "Creativity", "Other"],
+          "description": "The category of the path."
+        },
+        "color": {
+          "type": "string",
+          "description": "The color key for the path's identity."
+        },
+        "mva": {
+          "type": "string",
+          "description": "Minimum Viable Action for the path."
+        },
+        "targetEffort": {
+          "type": "number",
+          "description": "Target effort units for mastery."
+        },
+        "description": {
+          "type": "string",
+          "description": "Why this path matters to the user."
+        },
+        "momentum": {
+          "type": "number",
+          "description": "Current momentum score (M_t)."
+        },
+        "totalEffort": {
+          "type": "number",
+          "description": "Cumulative sum of all effort logged (P_total)."
+        },
+        "decayFactor": {
+          "type": "number",
+          "description": "Decay factor (D), between 0.85 and 0.95. Default 0.92."
+        },
+        "streakCount": {
+          "type": "number",
+          "description": "Consecutive days of actions."
+        },
+        "streakMultiplierUntil": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp until which the streak multiplier is active."
+        },
+        "lastActionAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the last action was logged."
+        },
+        "beachedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When momentum reached 0 (beached)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the path was created."
+        },
+        "lastCompleted": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the path was last completed."
+        }
+      },
+      "required": ["name", "category", "color", "createdAt", "momentum", "totalEffort", "decayFactor", "streakCount"]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "A scheduled activity or intention.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the plan (yyyy-MM-dd)."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the plan."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional notes for the plan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the plan was created."
+        }
+      },
+      "required": ["date", "title", "createdAt"]
+    },
+    "Reflection": {
+      "title": "Reflection",
+      "description": "A personal journal entry or reflection.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the reflection."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the reflection."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the reflection (yyyy-MM-dd)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the reflection was created."
+        },
+        "effortPoints": {
+          "type": "number",
+          "description": "Effort points earned for this reflection."
+        },
+        "pathId": {
+          "type": "string",
+          "description": "Optional link to a specific path."
+        }
+      },
+      "required": ["content", "date", "createdAt", "effortPoints"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "A log of a specific action taken by the user.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["path_created", "plan_added", "plan_deleted", "reflection_added", "reflection_updated", "reflection_deleted", "path_completed", "path_deleted"],
+          "description": "The type of activity."
+        },
+        "description": {
+          "type": "string",
+          "description": "A human-readable description of the activity."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the activity occurred."
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Optional additional data about the activity (e.g., path name, plan title)."
+        }
+      },
+      "required": ["type", "description", "createdAt"]
+    },
+    "HealthProfile": {
+      "title": "HealthProfile",
+      "description": "User's personal health metrics and goals.",
+      "type": "object",
+      "properties": {
+        "weight": { "type": "string", "description": "User's weight in kg." },
+        "height": { "type": "string", "description": "User's height in cm." },
+        "age": { "type": "string", "description": "User's age." },
+        "activityLevel": { "type": "string", "description": "User's activity level." },
+        "goals": { "type": "string", "description": "User's health goals." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the profile was last updated." }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}/paths/{pathId}": {
+      "schema": "Path",
+      "description": "User-specific growth paths."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": "Plan",
+      "description": "User-specific scheduled plans."
+    },
+    "/users/{userId}/reflections/{reflectionId}": {
+      "schema": "Reflection",
+      "description": "User-specific journal entries."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "User-specific activity logs."
+    },
+    "/users/{userId}/profile/health": {
+      "schema": "HealthProfile",
+      "description": "User's health profile data."
+    }
+  }
+}

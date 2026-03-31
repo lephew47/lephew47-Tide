@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: /users/{userId}/paths
+    // Document ID: auto-generated
+    // Fields:
+    //   - name: string (required, 1-100 chars)
+    //   - category: string (required, enum)
+    //   - color: string (required)
+    //   - mva: string (optional)
+    //   - targetEffort: number (optional)
+    //   - description: string (optional)
+    //   - momentum: number (required, 0-100)
+    //   - createdAt: timestamp (required)
+    //   - lastCompleted: timestamp (optional)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidPath(data) {
+      let categories = ['Learning', 'Health', 'Career', 'Relationships', 'Creativity', 'Other'];
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.category in categories &&
+             data.color is string &&
+             data.momentum is number && data.momentum >= 0 && data.momentum <= 100 &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidPlan(data) {
+      return data.date is string && data.date.matches("^\\d{4}-\\d{2}-\\d{2}$") &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 100 &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidReflection(data) {
+      return data.content is string && data.content.size() > 0 && data.content.size() <= 5000 &&
+             data.date is string && data.date.matches("^\\d{4}-\\d{2}-\\d{2}$") &&
+             data.createdAt is timestamp &&
+             data.effortPoints is number && data.effortPoints >= 0;
+    }
+
+    function isValidActivity(data) {
+      return data.type is string && 
+             data.description is string && data.description.size() > 0 &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidHealthProfile(data) {
+      return (data.weight is string || !('weight' in data)) &&
+             (data.height is string || !('height' in data)) &&
+             (data.age is string || !('age' in data)) &&
+             (data.activityLevel is string || !('activityLevel' in data)) &&
+             (data.goals is string || !('goals' in data)) &&
+             data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      
+      match /paths/{pathId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidPath(request.resource.data);
+        allow update: if isOwner(userId) && isValidPath(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /plans/{planId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidPlan(request.resource.data);
+        allow update: if isOwner(userId) && isValidPlan(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /reflections/{reflectionId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidReflection(request.resource.data);
+        allow update: if isOwner(userId) && isValidReflection(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /activities/{activityId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidActivity(request.resource.data);
+        allow update: if false; // Activities are immutable logs
+        allow delete: if isOwner(userId);
+      }
+
+      match /profile/health {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId) && isValidHealthProfile(request.resource.data);
+      }
+    }
+  }
+}

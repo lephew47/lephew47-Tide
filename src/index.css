@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #0f172a;
+  --color-primary: #964300;
+  --color-primary-container: #fe893c;
+  --color-on-primary: #fff0e9;
+  --color-on-primary-container: #491d00;
+  --color-secondary: #625a51;
+  --color-surface: rgba(255, 255, 255, 0.1);
+  --color-surface-container: rgba(255, 255, 255, 0.15);
+  --color-surface-container-low: rgba(255, 255, 255, 0.05);
+  --color-surface-container-high: rgba(255, 255, 255, 0.2);
+  --color-on-surface: #FFFFFF;
+  --color-on-surface-variant: rgba(255, 255, 255, 0.7);
+}
+
+@layer base {
+  body {
+    @apply text-on-surface font-body min-h-screen;
+    background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuA-rFmqBrkzl930gwPFIV2M7KNmE6JmmzZk8DrnY5anl0gmVuEjv_uZ8MimIhLeD-qgt8vLwcaZbOr4VjZjMNYGKBEJSt2cY7yEu687V7HSTW0z5sU4L25klvasdEPhXh9U0julbfdoqzwNDEMuYz-vTgnti19rsNpCNGMioi4E2M-U4fjlgVZ0QJrWI8LcTg-igRwzZ4v-EE2I-BQFc29ObUvI72wz-3H6gT4Ik6USSpa-calMC6K8wyvTLNPNXldh738-FJ-hhoCp);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  button, a, .interactive {
+    @apply select-none;
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(254, 137, 60, 0.3);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-3xl border border-white/20 shadow-2xl;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .atmosphere-glow {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: 
+      radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+      radial-gradient(circle at 10% 80%, rgba(254, 137, 60, 0.1) 0%, transparent 50%);
+    filter: blur(80px);
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');

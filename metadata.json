@@ -1,0 +1,5 @@
+{
+  "name": "GrowthPath",
+  "description": "High-end habit tracking and momentum visualization app with a premium dark aesthetic.",
+  "requestFramePermissions": ["camera", "geolocation"]
+}

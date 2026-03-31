@@ -1,0 +1,6 @@
+{
+	"appId": "com.growthpath.app",
+	"appName": "GrowthPath",
+	"webDir": "dist",
+	"packageClassList": []
+}
